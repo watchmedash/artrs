@@ -1,0 +1,64 @@
+<%- include('partials-header') %>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-card-icon" style="background:#e1f5f7">🏠</div>
+    <div>
+      <p class="stat-card-label">Total Properties</p>
+      <p class="stat-card-num"><%= stats.total %></p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-icon" style="background:#e6f9f1">💰</div>
+    <div>
+      <p class="stat-card-label">For Sale</p>
+      <p class="stat-card-num"><%= stats.forSale %></p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-icon" style="background:#fff4e1">🔑</div>
+    <div>
+      <p class="stat-card-label">For Rent</p>
+      <p class="stat-card-num"><%= stats.forRent %></p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-icon" style="background:#fde8e8">⭐</div>
+    <div>
+      <p class="stat-card-label">Featured</p>
+      <p class="stat-card-num"><%= stats.featured %></p>
+    </div>
+  </div>
+</div>
+
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>Recent Properties</h2>
+    <a href="/admin/properties/new" class="btn-admin-primary">+ Add Property</a>
+  </div>
+  <table class="admin-table">
+    <thead>
+      <tr><th>Title</th><th>Location</th><th>Type</th><th>Status</th><th>Price</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% recentProperties.forEach(p => { %>
+      <tr>
+        <td><strong><%= p.title %></strong></td>
+        <td><%= p.location %></td>
+        <td><span class="tag"><%= p.type %></span></td>
+        <td><span class="tag tag-<%= p.status === 'For Sale' ? 'sale' : 'rent' %>"><%= p.status %></span></td>
+        <td><%= p.price %></td>
+        <td class="table-actions">
+          <a href="/admin/properties/<%= p.id %>/edit" class="btn-sm">Edit</a>
+          <form action="/admin/properties/<%= p.id %>/delete" method="POST" style="display:inline" onsubmit="return confirm('Delete this property?')">
+            <button type="submit" class="btn-sm btn-sm-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <a href="/admin/properties" class="view-all-link">View all properties →</a>
+</div>
+
+<%- include('partials-footer') %>

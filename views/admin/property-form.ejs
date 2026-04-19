@@ -1,0 +1,244 @@
+<%- include('partials-header') %>
+
+<div class="form-page">
+  <a href="/admin/properties" class="back-link-admin">← Back to Properties</a>
+
+  <form action="<%= property ? '/admin/properties/' + property.id : '/admin/properties' %>"
+        method="POST" enctype="multipart/form-data" class="admin-form">
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label>Property Title *</label>
+        <input type="text" name="title" value="<%= property ? property.title : '' %>" required placeholder="e.g. Luxury Penthouse">
+      </div>
+      <div class="form-group">
+        <label>Location *</label>
+        <input type="text" name="location" value="<%= property ? property.location : '' %>" required placeholder="e.g. Al Majaz, Sharjah">
+      </div>
+    </div>
+
+    <div class="form-row-3">
+      <div class="form-group">
+        <label>Type *</label>
+        <select name="type" required>
+          <% ['Apartment','Villa','Townhouse','Commercial'].forEach(t => { %>
+          <option value="<%= t %>" <%= property && property.type === t ? 'selected' : '' %>><%= t %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Status *</label>
+        <select name="status" required>
+          <option value="For Sale" <%= property && property.status === 'For Sale' ? 'selected' : '' %>>For Sale</option>
+          <option value="For Rent" <%= property && property.status === 'For Rent' ? 'selected' : '' %>>For Rent</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Price *</label>
+        <input type="text" name="price" value="<%= property ? property.price : '' %>" required placeholder="e.g. AED 1,200,000">
+      </div>
+    </div>
+
+    <div class="form-row-3">
+      <div class="form-group">
+        <label>Bedrooms <small>(0 = Studio, blank = N/A)</small></label>
+        <input type="number" name="beds" value="<%= property && property.beds !== null ? property.beds : '' %>" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label>Bathrooms *</label>
+        <input type="number" name="baths" value="<%= property ? property.baths : '' %>" required min="1">
+      </div>
+      <div class="form-group">
+        <label>Area *</label>
+        <input type="text" name="area" value="<%= property ? property.area : '' %>" required placeholder="e.g. 1,200 sqft">
+      </div>
+    </div>
+
+    <!-- COVER IMAGE -->
+    <div class="form-group">
+      <label>Cover Image <small>(main photo shown on listing cards)</small></label>
+      <div class="image-upload-box">
+        <% if (property && property.image) { %>
+        <div class="img-preview-wrap">
+          <img src="<%= property.image %>" alt="Current cover" id="img-preview" class="img-preview">
+          <p class="img-preview-label">Current cover — upload a new one to replace</p>
+        </div>
+        <% } else { %>
+        <img src="" id="img-preview" class="img-preview" style="display:none" alt="">
+        <% } %>
+        <label for="image_file" class="upload-dropzone" id="dropzone">
+          <span class="upload-text">Click to upload or drag & drop</span>
+          <input type="file" name="image_file" id="image_file" accept="image/jpeg,image/png,image/webp" style="display:none">
+        </label>
+        <div class="upload-divider"><span>or paste an image URL</span></div>
+        <input type="text" name="image" id="image-url"
+               value="<%= property && property.image && !property.image.startsWith('/uploads/') ? property.image : '' %>"
+               placeholder="https://example.com/photo.jpg" class="url-input">
+      </div>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="form-group">
+      <label>Gallery Images <small>(kitchen, bathroom, rooms, views — up to 10)</small></label>
+      <div class="gallery-manager">
+
+        <!-- Existing gallery items -->
+        <% if (property && property.gallery && property.gallery.length) { %>
+        <div class="gallery-existing" id="gallery-existing">
+          <% property.gallery.forEach((img, idx) => { %>
+          <div class="gallery-item" id="gitem-<%= idx %>">
+            <img src="<%= img.url %>" alt="<%= img.caption %>">
+            <div class="gallery-item-body">
+              <input type="text" name="gallery_caption[]" value="<%= img.caption %>" placeholder="Caption (e.g. Kitchen)">
+              <input type="hidden" name="keep_gallery" value="<%= idx %>">
+            </div>
+            <button type="button" class="gallery-remove" onclick="removeGalleryItem(this, <%= idx %>)" title="Remove">✕</button>
+          </div>
+          <% }) %>
+        </div>
+        <% } %>
+
+        <!-- New gallery items added via JS -->
+        <div id="gallery-new-items"></div>
+
+        <!-- Add buttons -->
+        <div class="gallery-add-row">
+          <label for="gallery_files" class="btn-sm gallery-upload-btn">
+            📁 Upload Images
+            <input type="file" id="gallery_files" name="gallery_files" accept="image/jpeg,image/png,image/webp" multiple style="display:none">
+          </label>
+          <button type="button" class="btn-sm" onclick="addGalleryUrl()">🔗 Add URL</button>
+        </div>
+
+        <p class="gallery-hint">Tip: add captions like "Kitchen", "Master Bedroom", "Pool" so visitors know what they're viewing.</p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea name="description" rows="4" placeholder="Describe the property..."><%= property ? property.description : '' %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Amenities <small>(comma-separated)</small></label>
+      <input type="text" name="amenities" value="<%= property ? property.amenities.join(', ') : '' %>" placeholder="Pool, Gym, Parking, Security">
+    </div>
+
+    <div class="form-group form-checkbox">
+      <label>
+        <input type="checkbox" name="featured" value="1" <%= property && property.featured ? 'checked' : '' %>>
+        Feature this property on the homepage
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-admin-primary"><%= property ? 'Update Property' : 'Add Property' %></button>
+      <a href="/admin/properties" class="btn-admin-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<script>
+// Cover image preview
+const fileInput = document.getElementById('image_file');
+const preview = document.getElementById('img-preview');
+const dropzone = document.getElementById('dropzone');
+const urlInput = document.getElementById('image-url');
+
+fileInput.addEventListener('change', function() {
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    dropzone.classList.add('has-file');
+    dropzone.querySelector('.upload-text').textContent = file.name;
+    dropzone.querySelector('.upload-hint').textContent = (file.size/1024).toFixed(0) + ' KB';
+    urlInput.value = '';
+  };
+  reader.readAsDataURL(file);
+});
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault(); dropzone.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) {
+    const dt = new DataTransfer(); dt.items.add(file);
+    fileInput.files = dt.files; fileInput.dispatchEvent(new Event('change'));
+  }
+});
+urlInput.addEventListener('input', function() {
+  if (this.value) { preview.src = this.value; preview.style.display = 'block'; }
+});
+
+// Gallery: upload multiple files
+document.getElementById('gallery_files').addEventListener('change', function() {
+  Array.from(this.files).forEach(file => addGalleryFile(file));
+  this.value = ''; // reset so same file can be re-added
+});
+
+let galleryFileStore = []; // stores File objects for newly added images
+
+function addGalleryFile(file) {
+  const container = document.getElementById('gallery-new-items');
+  const idx = 'new-' + Date.now() + Math.random();
+  const reader = new FileReader();
+  reader.onload = e => {
+    const div = document.createElement('div');
+    div.className = 'gallery-item'; div.id = 'gitem-' + idx;
+    div.innerHTML = `
+      <img src="${e.target.result}" alt="">
+      <div class="gallery-item-body">
+        <input type="text" name="gallery_file_caption" placeholder="Caption (e.g. Kitchen)">
+        <p class="gallery-item-filename">${file.name}</p>
+      </div>
+      <button type="button" class="gallery-remove" onclick="this.closest('.gallery-item').remove()" title="Remove">✕</button>`;
+    container.appendChild(div);
+  };
+  reader.readAsDataURL(file);
+}
+
+function addGalleryUrl() {
+  const container = document.getElementById('gallery-new-items');
+  const div = document.createElement('div');
+  div.className = 'gallery-item gallery-item-url';
+  div.innerHTML = `
+    <div class="gallery-url-preview"><span>🔗</span></div>
+    <div class="gallery-item-body" style="flex:1">
+      <input type="text" name="gallery_url" placeholder="https://example.com/photo.jpg" oninput="previewUrl(this)">
+      <input type="text" name="gallery_caption" placeholder="Caption (e.g. Bathroom)">
+    </div>
+    <button type="button" class="gallery-remove" onclick="this.closest('.gallery-item').remove()" title="Remove">✕</button>`;
+  document.getElementById('gallery-new-items').appendChild(div);
+}
+
+function previewUrl(input) {
+  const img = input.closest('.gallery-item').querySelector('.gallery-url-preview');
+  if (input.value) img.innerHTML = `<img src="${input.value}" alt="">`;
+}
+
+function removeGalleryItem(btn, idx) {
+  const item = document.getElementById('gitem-' + idx);
+  // Remove the keep_gallery hidden input so this item won't be kept
+  const hidden = item.querySelector('input[name="keep_gallery"]');
+  if (hidden) hidden.remove();
+  item.style.opacity = '0.4';
+  item.style.pointerEvents = 'none';
+  btn.textContent = '↩';
+  btn.onclick = () => restoreGalleryItem(btn, idx);
+}
+
+function restoreGalleryItem(btn, idx) {
+  const item = document.getElementById('gitem-' + idx);
+  const cap = item.querySelector('input[type="text"]');
+  const hidden = document.createElement('input');
+  hidden.type = 'hidden'; hidden.name = 'keep_gallery'; hidden.value = idx;
+  item.appendChild(hidden);
+  item.style.opacity = ''; item.style.pointerEvents = '';
+  btn.textContent = '✕'; btn.onclick = () => removeGalleryItem(btn, idx);
+}
+</script>
+
+<%- include('partials-footer') %>

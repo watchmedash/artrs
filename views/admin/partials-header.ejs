@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | ART Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <img src="/images/logo.png" alt="ART">
+    <span>Admin</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="/admin" class="<%= title==='Dashboard'?'active':'' %>">
+      <span class="icon">⊞</span> Dashboard
+    </a>
+    <a href="/admin/properties" class="<%= title.includes('Propert')?'active':'' %>">
+      <span class="icon">🏠</span> Properties
+    </a>
+    <a href="/admin/inquiries" class="<%= title==='Inquiries'?'active':'' %>">
+      <span class="icon">✉</span> Inquiries
+      <% if (unread > 0) { %><span class="badge-count"><%= unread %></span><% } %>
+    </a>
+    <a href="/" target="_blank">
+      <span class="icon">↗</span> View Site
+    </a>
+  </nav>
+  <form action="/admin/logout" method="POST" class="sidebar-logout">
+    <button type="submit">Logout</button>
+  </form>
+</aside>
+
+<main class="admin-main">
+  <header class="admin-topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <h1><%= title %></h1>
+    </div>
+    <span class="admin-user">👤 <%= currentUser ? currentUser.username : '' %></span>
+  </header>
+
+  <div class="admin-content">
+    <% if (success && success.length) { %>
+    <div class="alert alert-success"><%= success %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+    <div class="alert alert-error"><%= error %></div>
+    <% } %>

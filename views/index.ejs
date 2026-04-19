@@ -1,0 +1,118 @@
+<%- include('partials/header') %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-content">
+    <span class="eyebrow">ART Real Estate</span>
+    <h1>Find Your Perfect<br><em>Home in the UAE</em></h1>
+    <p>ART Real Estate connects you with the finest properties across Sharjah. Apartments, villas, townhouses and commercial spaces.</p>
+    <div class="hero-actions">
+      <a href="/properties?status=For Sale" class="btn btn-primary">Browse for Sale</a>
+      <a href="/properties?status=For Rent" class="btn btn-outline">Browse for Rent</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">150+</span><span>Properties</span></div>
+    <div class="stat"><span class="stat-num">12+</span><span>Years Experience</span></div>
+    <div class="stat"><span class="stat-num">500+</span><span>Happy Clients</span></div>
+  </div>
+</section>
+
+<!-- SEARCH BAR -->
+<section class="search-bar-section">
+  <form class="search-bar" action="/properties" method="GET">
+    <input type="text" name="search" placeholder="Search by location or property name..." value="">
+    <select name="status">
+      <option value="">Buy or Rent?</option>
+      <option value="For Sale">For Sale</option>
+      <option value="For Rent">For Rent</option>
+    </select>
+    <select name="type">
+      <option value="">Property Type</option>
+      <option value="Apartment">Apartment</option>
+      <option value="Villa">Villa</option>
+      <option value="Townhouse">Townhouse</option>
+      <option value="Commercial">Commercial</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+</section>
+
+<!-- FEATURED PROPERTIES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Handpicked for You</span>
+      <h2>Featured Properties</h2>
+    </div>
+    <div class="property-grid">
+      <% featured.forEach(p => { %>
+      <a href="/properties/<%= p.id %>" class="property-card">
+        <div class="property-img">
+          <img src="<%= p.image %>" alt="<%= p.title %>">
+          <span class="badge badge-<%= p.status === 'For Sale' ? 'sale' : 'rent' %>"><%= p.status %></span>
+        </div>
+        <div class="property-info">
+          <p class="property-type"><%= p.type %></p>
+          <h3><%= p.title %></h3>
+          <p class="property-location">📍 <%= p.location %></p>
+          <div class="property-meta">
+            <% if (p.beds !== null) { %><span><%= p.beds === 0 ? 'Studio' : p.beds + ' Beds' %></span><% } %>
+            <span><%= p.baths %> Baths</span>
+            <span><%= p.area %></span>
+          </div>
+          <p class="property-price"><%= p.price %></p>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+    <div class="center-btn">
+      <a href="/properties" class="btn btn-outline">View All Properties</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Why Choose ART</span>
+      <h2>Your Trusted Partner in Sharjah</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Expert Local Knowledge</h3>
+        <p>Deep understanding of Sharjah's real estate market, neighbourhoods, and regulations.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Personalised Service</h3>
+        <p>We listen to your needs and match you with properties that truly fit your lifestyle and budget.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Full Transaction Support</h3>
+        <p>From viewing to signing — we handle paperwork, negotiations, and legal formalities.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔑</div>
+        <h3>Exclusive Listings</h3>
+        <p>Access premium off-market and exclusive properties before they're publicly listed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Ready to Find Your Dream Property?</h2>
+    <p>Our team is available 6 days a week to help you buy, sell, or rent in Sharjah.</p>
+    <a href="/contact" class="btn btn-primary">Get in Touch</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

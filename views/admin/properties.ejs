@@ -1,0 +1,65 @@
+<%- include('partials-header') %>
+
+<div class="admin-section-header">
+  <p><%= properties.length %> total properties</p>
+  <a href="/admin/properties/new" class="btn-admin-primary">+ Add New Property</a>
+</div>
+
+<!-- DESKTOP TABLE -->
+<div class="table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Image</th><th>Title</th><th>Location</th><th>Type</th>
+        <th>Status</th><th>Price</th><th>Featured</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% properties.forEach(p => { %>
+      <tr>
+        <td><img src="<%= p.image %>" alt="" class="table-thumb"></td>
+        <td><strong><%= p.title %></strong></td>
+        <td style="color:#666; font-size:13px"><%= p.location %></td>
+        <td><span class="tag"><%= p.type %></span></td>
+        <td><span class="tag tag-<%= p.status === 'For Sale' ? 'sale' : 'rent' %>"><%= p.status %></span></td>
+        <td style="font-size:13px"><%= p.price %></td>
+        <td style="text-align:center"><%= p.featured ? '⭐' : '—' %></td>
+        <td class="table-actions">
+          <a href="/properties/<%= p.id %>" target="_blank" class="btn-sm btn-sm-ghost">View</a>
+          <a href="/admin/properties/<%= p.id %>/edit" class="btn-sm">Edit</a>
+          <form action="/admin/properties/<%= p.id %>/delete" method="POST" style="display:inline" onsubmit="return confirm('Delete this property?')">
+            <button type="submit" class="btn-sm btn-sm-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<!-- MOBILE CARDS -->
+<div class="prop-cards">
+  <% properties.forEach(p => { %>
+  <div class="prop-card">
+    <img src="<%= p.image %>" alt="<%= p.title %>" class="prop-card-img">
+    <div class="prop-card-body">
+      <p class="prop-card-title"><%= p.title %> <%= p.featured ? '⭐' : '' %></p>
+      <p class="prop-card-loc">📍 <%= p.location %></p>
+      <div class="prop-card-row">
+        <span class="tag tag-<%= p.status === 'For Sale' ? 'sale' : 'rent' %>"><%= p.status %></span>
+        <span class="tag"><%= p.type %></span>
+        <span class="prop-card-price"><%= p.price %></span>
+      </div>
+      <div class="prop-card-actions">
+        <a href="/properties/<%= p.id %>" target="_blank" class="btn-sm btn-sm-ghost">View</a>
+        <a href="/admin/properties/<%= p.id %>/edit" class="btn-sm">Edit</a>
+        <form action="/admin/properties/<%= p.id %>/delete" method="POST" onsubmit="return confirm('Delete?')">
+          <button type="submit" class="btn-sm btn-sm-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <% }) %>
+</div>
+
+<%- include('partials-footer') %>

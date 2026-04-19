@@ -1,0 +1,69 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Sharjah, UAE</span>
+    <h1>Properties</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- FILTERS -->
+    <form class="filters-bar" method="GET" action="/properties">
+      <input type="text" name="search" placeholder="Search location or title..."
+             value="<%= filters.search || '' %>">
+      <select name="status">
+        <option value="">All Statuses</option>
+        <% statuses.forEach(s => { %>
+        <option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= s %></option>
+        <% }) %>
+      </select>
+      <select name="type">
+        <option value="">All Types</option>
+        <% types.forEach(t => { %>
+        <option value="<%= t %>" <%= filters.type === t ? 'selected' : '' %>><%= t %></option>
+        <% }) %>
+      </select>
+      <button type="submit" class="btn btn-primary">Filter</button>
+      <a href="/properties" class="btn btn-ghost">Clear</a>
+    </form>
+
+    <p class="results-count"><%= properties.length %> propert<%= properties.length === 1 ? 'y' : 'ies' %> found</p>
+
+    <% if (properties.length === 0) { %>
+    <div class="empty-state">
+      <p>No properties match your filters.</p>
+      <a href="/properties" class="btn btn-outline">Clear Filters</a>
+    </div>
+    <% } else { %>
+    <div class="property-grid">
+      <% properties.forEach(p => { %>
+      <a href="/properties/<%= p.id %>" class="property-card">
+        <div class="property-img">
+          <img src="<%= p.image %>" alt="<%= p.title %>">
+          <span class="badge badge-<%= p.status === 'For Sale' ? 'sale' : 'rent' %>"><%= p.status %></span>
+        </div>
+        <div class="property-info">
+          <p class="property-type"><%= p.type %></p>
+          <h3><%= p.title %></h3>
+          <p class="property-location">📍 <%= p.location %></p>
+          <div class="property-meta">
+            <% if (p.beds !== null) { %>
+            <span><%= p.beds === 0 ? 'Studio' : p.beds + ' Beds' %></span>
+            <% } %>
+            <span><%= p.baths %> Baths</span>
+            <span><%= p.area %></span>
+          </div>
+          <p class="property-price"><%= p.price %></p>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+    <% } %>
+
+  </div>
+</section>
+
+<%- include('partials/footer') %>

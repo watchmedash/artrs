@@ -3,7 +3,7 @@ const router = express.Router();
 const inquiries = require('../data/inquiries');
 
 router.get('/', (req, res) => {
-  res.render('contact', { title: 'Contact Us' });
+  res.render('contact', { title: res.locals.t('contact_title') });
 });
 
 router.post('/', (req, res) => {
@@ -13,7 +13,7 @@ router.post('/', (req, res) => {
     return res.redirect('/contact');
   }
   inquiries.create({ name, email, phone, message });
-  req.flash('success', "Thank you! We'll get back to you within 24 hours.");
+  req.flash('success', res.locals.t('contact_success'));
   res.redirect('/contact');
 });
 

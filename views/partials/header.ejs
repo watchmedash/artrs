@@ -1,27 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= lang %>" dir="<%= dir %>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title %> | ART Real Estate</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=DM+Sans:wght@300;400;500&family=Cairo:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="<%= fontClass %>">
 
 <nav class="navbar">
   <a href="/" class="nav-logo">
-    <img src="/images/logo.png" alt="ART Real Estate Logo">
+    <img src="/images/logo.png" alt="ART Real Estate">
   </a>
-  <ul class="nav-links">
-    <li><a href="/">Home</a></li>
-    <li><a href="/properties">Properties</a></li>
-    <li><a href="/properties?status=For Sale">Buy</a></li>
-    <li><a href="/properties?status=For Rent">Rent</a></li>
-    <li><a href="/contact" class="nav-cta">Contact Us</a></li>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="/"><%= t('nav_home') %></a></li>
+    <li><a href="/properties"><%= t('nav_properties') %></a></li>
+    <li><a href="/properties?status=For Sale"><%= t('nav_buy') %></a></li>
+    <li><a href="/properties?status=For Rent"><%= t('nav_rent') %></a></li>
+    <li><a href="/contact" class="nav-cta"><%= t('nav_contact') %></a></li>
+    <li>
+      <a href="?setLang=<%= lang === 'ar' ? 'en' : 'ar' %>" class="lang-switch">
+        <span class="lang-globe">🌐</span> <%= t('nav_switch_lang') %>
+      </a>
+    </li>
   </ul>
-  <button class="hamburger" id="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="nav-right-mobile">
+    <a href="?setLang=<%= lang === 'ar' ? 'en' : 'ar' %>" class="lang-switch-mobile">
+      🌐 <%= t('nav_switch_lang') %>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>

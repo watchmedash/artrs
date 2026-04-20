@@ -2,40 +2,38 @@
 
 <section class="page-hero">
   <div class="container">
-    <span class="eyebrow">Sharjah, UAE</span>
-    <h1>Properties</h1>
+    <span class="eyebrow"><%= t('page_properties_eyebrow') %></span>
+    <h1><%= t('page_properties') %></h1>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-
-    <!-- FILTERS -->
     <form class="filters-bar" method="GET" action="/properties">
-      <input type="text" name="search" placeholder="Search location or title..."
-             value="<%= filters.search || '' %>">
+      <input type="text" name="search" placeholder="<%= t('search_placeholder') %>" value="<%= filters.search || '' %>">
       <select name="status">
-        <option value="">All Statuses</option>
-        <% statuses.forEach(s => { %>
-        <option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= s %></option>
-        <% }) %>
+        <option value=""><%= t('filter_all_status') %></option>
+        <option value="For Sale" <%= filters.status === 'For Sale' ? 'selected' : '' %>><%= t('search_for_sale') %></option>
+        <option value="For Rent" <%= filters.status === 'For Rent' ? 'selected' : '' %>><%= t('search_for_rent') %></option>
       </select>
       <select name="type">
-        <option value="">All Types</option>
-        <% types.forEach(t => { %>
-        <option value="<%= t %>" <%= filters.type === t ? 'selected' : '' %>><%= t %></option>
+        <option value=""><%= t('filter_all_types') %></option>
+        <% types.forEach(tp => { %>
+        <option value="<%= tp %>" <%= filters.type === tp ? 'selected' : '' %>><%= tp %></option>
         <% }) %>
       </select>
-      <button type="submit" class="btn btn-primary">Filter</button>
-      <a href="/properties" class="btn btn-ghost">Clear</a>
+      <button type="submit" class="btn btn-primary"><%= t('filter_btn') %></button>
+      <a href="/properties" class="btn btn-ghost"><%= t('filter_clear') %></a>
     </form>
 
-    <p class="results-count"><%= properties.length %> propert<%= properties.length === 1 ? 'y' : 'ies' %> found</p>
+    <p class="results-count">
+      <%= properties.length %> <%= properties.length === 1 ? t('results_found_single') : t('results_found_plural') %>
+    </p>
 
     <% if (properties.length === 0) { %>
     <div class="empty-state">
-      <p>No properties match your filters.</p>
-      <a href="/properties" class="btn btn-outline">Clear Filters</a>
+      <p><%= t('no_results') %></p>
+      <a href="/properties" class="btn btn-outline"><%= t('filter_clear') %></a>
     </div>
     <% } else { %>
     <div class="property-grid">
@@ -43,17 +41,20 @@
       <a href="/properties/<%= p.id %>" class="property-card">
         <div class="property-img">
           <img src="<%= p.image %>" alt="<%= p.title %>">
-          <span class="badge badge-<%= p.status === 'For Sale' ? 'sale' : 'rent' %>"><%= p.status %></span>
+          <span class="badge badge-<%= p.status === 'For Sale' ? 'sale' : 'rent' %>">
+            <%= p.status === 'For Sale' ? t('status_for_sale') : t('status_for_rent') %>
+          </span>
+          <% if (p.gallery && p.gallery.length) { %>
+          <span class="card-photo-count">📷 <%= p.gallery.length + 1 %></span>
+          <% } %>
         </div>
         <div class="property-info">
           <p class="property-type"><%= p.type %></p>
           <h3><%= p.title %></h3>
           <p class="property-location">📍 <%= p.location %></p>
           <div class="property-meta">
-            <% if (p.beds !== null) { %>
-            <span><%= p.beds === 0 ? 'Studio' : p.beds + ' Beds' %></span>
-            <% } %>
-            <span><%= p.baths %> Baths</span>
+            <% if (p.beds !== null) { %><span><%= p.beds === 0 ? t('prop_studio') : p.beds + ' ' + t('prop_beds') %></span><% } %>
+            <span><%= p.baths %> <%= t('prop_baths') %></span>
             <span><%= p.area %></span>
           </div>
           <p class="property-price"><%= p.price %></p>
@@ -62,7 +63,6 @@
       <% }) %>
     </div>
     <% } %>
-
   </div>
 </section>
 

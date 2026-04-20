@@ -1,10 +1,10 @@
 <%- include('partials/header') %>
-<section style="min-height:70vh; display:flex; align-items:center; justify-content:center; text-align:center; padding: 4rem 2rem;">
+<section style="min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem">
   <div>
-    <p style="font-size:6rem; font-family:var(--serif); color:var(--teal); line-height:1">404</p>
-    <h1 style="font-family:var(--serif); font-weight:300; font-size:2rem; margin-bottom:1rem">Page Not Found</h1>
-    <p style="color:var(--text-light); margin-bottom:2rem">The page you're looking for doesn't exist.</p>
-    <a href="/" class="btn btn-primary">Back to Home</a>
+    <p style="font-size:6rem;font-family:var(--serif);color:var(--teal);line-height:1">404</p>
+    <h1 style="font-family:var(--serif);font-weight:300;font-size:2rem;margin-bottom:1rem"><%= t('not_found_title') %></h1>
+    <p style="color:var(--text-light);margin-bottom:2rem"><%= t('not_found_desc') %></p>
+    <a href="/" class="btn btn-primary"><%= t('back_home') %></a>
   </div>
 </section>
 <%- include('partials/footer') %>

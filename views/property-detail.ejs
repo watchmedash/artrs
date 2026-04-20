@@ -2,20 +2,18 @@
 
 <section class="section" style="padding-top:100px">
   <div class="container">
-    <a href="/properties" class="back-link">← Back to Properties</a>
+    <a href="/properties" class="back-link"><%= t('back_to_properties') %></a>
     <div class="detail-layout">
-
-      <!-- LEFT: Main Content -->
       <div class="detail-main">
 
-        <!-- Hero image — clickable -->
         <div class="detail-img" onclick="openLightbox(0)" style="cursor:zoom-in">
-          <img src="<%= property.image %>" alt="<%= property.title %>" id="detail-hero-img">
-          <span class="badge badge-<%= property.status === 'For Sale' ? 'sale' : 'rent' %>"><%= property.status %></span>
-          <span class="img-zoom-hint">Click to enlarge</span>
+          <img src="<%= property.image %>" alt="<%= property.title %>">
+          <span class="badge badge-<%= property.status === 'For Sale' ? 'sale' : 'rent' %>">
+            <%= property.status === 'For Sale' ? t('status_for_sale') : t('status_for_rent') %>
+          </span>
+          <span class="img-zoom-hint">🔍 <%= t('prop_click_view') %></span>
         </div>
 
-        <!-- Thumbnail strip -->
         <% const allImgs = [{ url: property.image, caption: property.title }].concat(property.gallery || []); %>
         <% if (allImgs.length > 1) { %>
         <div class="gallery-strip">
@@ -26,31 +24,30 @@
           </button>
           <% }) %>
         </div>
-        <p class="gallery-count"><%= allImgs.length %> photo<%= allImgs.length !== 1 ? 's' : '' %> — click any to view</p>
+        <p class="gallery-count">
+          <%= allImgs.length %> <%= allImgs.length === 1 ? t('prop_photos') : t('prop_photos_plural') %> — <%= t('prop_click_view') %>
+        </p>
         <% } %>
 
         <div class="detail-body">
           <p class="property-type"><%= property.type %></p>
           <h1><%= property.title %></h1>
           <p class="property-location">📍 <%= property.location %></p>
-
           <div class="detail-meta">
             <% if (property.beds !== null) { %>
-            <div class="meta-item"><span class="meta-label">Bedrooms</span><span class="meta-val"><%= property.beds === 0 ? 'Studio' : property.beds %></span></div>
+            <div class="meta-item"><span class="meta-label"><%= t('prop_bedrooms') %></span><span class="meta-val"><%= property.beds === 0 ? t('prop_studio') : property.beds %></span></div>
             <% } %>
-            <div class="meta-item"><span class="meta-label">Bathrooms</span><span class="meta-val"><%= property.baths %></span></div>
-            <div class="meta-item"><span class="meta-label">Area</span><span class="meta-val"><%= property.area %></span></div>
-            <div class="meta-item"><span class="meta-label">Type</span><span class="meta-val"><%= property.type %></span></div>
+            <div class="meta-item"><span class="meta-label"><%= t('prop_bathrooms') %></span><span class="meta-val"><%= property.baths %></span></div>
+            <div class="meta-item"><span class="meta-label"><%= t('prop_area') %></span><span class="meta-val"><%= property.area %></span></div>
+            <div class="meta-item"><span class="meta-label"><%= t('prop_type') %></span><span class="meta-val"><%= property.type %></span></div>
           </div>
-
           <div class="detail-desc">
-            <h3>About This Property</h3>
+            <h3><%= t('prop_about') %></h3>
             <p><%= property.description %></p>
           </div>
-
           <% if (property.amenities && property.amenities.length) { %>
           <div class="amenities-section">
-            <h3>Amenities</h3>
+            <h3><%= t('prop_amenities') %></h3>
             <div class="amenities-list">
               <% property.amenities.forEach(a => { %><span class="amenity-tag"><%= a %></span><% }) %>
             </div>
@@ -59,23 +56,22 @@
         </div>
       </div>
 
-      <!-- RIGHT: Sidebar -->
       <aside class="detail-sidebar">
         <div class="price-card">
           <p class="sidebar-price"><%= property.price %></p>
           <p class="sidebar-ref">Ref #ART-<%= String(property.id).padStart(4,'0') %></p>
         </div>
         <div class="contact-card">
-          <h3>Enquire About This Property</h3>
+          <h3><%= t('prop_enquire_title') %></h3>
           <% if (success && success.length) { %>
-          <div class="success-msg" style="margin-bottom:1rem"><strong>✓</strong> <%= success %></div>
+          <div class="success-msg"><strong>✓</strong> <%= success %></div>
           <% } %>
           <form action="/contact" method="POST">
-            <input type="hidden" name="message" value="Interested in: <%= property.title %> (Ref ART-<%= String(property.id).padStart(4,'0') %>)">
-            <input type="text" name="name" placeholder="Your Name" required>
-            <input type="email" name="email" placeholder="Email Address" required>
-            <input type="tel" name="phone" placeholder="Phone Number">
-            <button type="submit" class="btn btn-primary" style="width:100%">Send Enquiry</button>
+            <input type="hidden" name="message" value="<%= t('prop_enquire_title') %>: <%= property.title %> (Ref ART-<%= String(property.id).padStart(4,'0') %>)">
+            <input type="text" name="name" placeholder="<%= t('prop_name_ph') %>" required>
+            <input type="email" name="email" placeholder="<%= t('prop_email_ph') %>" required>
+            <input type="tel" name="phone" placeholder="<%= t('prop_phone_ph') %>">
+            <button type="submit" class="btn btn-primary" style="width:100%"><%= t('prop_send') %></button>
           </form>
         </div>
       </aside>
@@ -83,13 +79,15 @@
 
     <% if (related.length > 0) { %>
     <div class="related-section">
-      <h2>Similar Properties</h2>
+      <h2><%= t('prop_similar') %></h2>
       <div class="property-grid">
         <% related.forEach(p => { %>
         <a href="/properties/<%= p.id %>" class="property-card">
           <div class="property-img">
             <img src="<%= p.image %>" alt="<%= p.title %>">
-            <span class="badge badge-<%= p.status === 'For Sale' ? 'sale' : 'rent' %>"><%= p.status %></span>
+            <span class="badge badge-<%= p.status === 'For Sale' ? 'sale' : 'rent' %>">
+              <%= p.status === 'For Sale' ? t('status_for_sale') : t('status_for_rent') %>
+            </span>
           </div>
           <div class="property-info">
             <p class="property-type"><%= p.type %></p>
@@ -105,11 +103,10 @@
   </div>
 </section>
 
-<!-- LIGHTBOX -->
 <div id="lightbox" class="lightbox" style="display:none" onclick="closeLightbox()">
   <button class="lb-close" onclick="closeLightbox()">✕</button>
-  <button class="lb-prev" onclick="event.stopPropagation(); shiftLightbox(-1)">&#8249;</button>
-  <button class="lb-next" onclick="event.stopPropagation(); shiftLightbox(1)">&#8250;</button>
+  <button class="lb-prev" onclick="event.stopPropagation();shiftLightbox(-1)">&#8249;</button>
+  <button class="lb-next" onclick="event.stopPropagation();shiftLightbox(1)">&#8250;</button>
   <div class="lb-inner" onclick="event.stopPropagation()">
     <img id="lb-img" src="" alt="">
     <div class="lb-footer">
@@ -122,37 +119,22 @@
 <script>
 const _imgs = <%- JSON.stringify(allImgs) %>;
 let _cur = 0;
-
-function openLightbox(idx) {
-  _cur = idx;
-  renderLightbox();
-  document.getElementById('lightbox').style.display = 'flex';
-  document.body.style.overflow = 'hidden';
-}
-function closeLightbox() {
-  document.getElementById('lightbox').style.display = 'none';
-  document.body.style.overflow = '';
-}
-function shiftLightbox(dir) {
-  _cur = (_cur + dir + _imgs.length) % _imgs.length;
-  renderLightbox();
-}
+function openLightbox(idx) { _cur=idx; renderLightbox(); document.getElementById('lightbox').style.display='flex'; document.body.style.overflow='hidden'; }
+function closeLightbox() { document.getElementById('lightbox').style.display='none'; document.body.style.overflow=''; }
+function shiftLightbox(dir) { _cur=(_cur+dir+_imgs.length)%_imgs.length; renderLightbox(); }
 function renderLightbox() {
-  const img = _imgs[_cur];
-  const el = document.getElementById('lb-img');
-  el.style.opacity = '0';
-  el.src = img.url;
-  el.onload = () => { el.style.opacity = '1'; };
-  document.getElementById('lb-caption').textContent = img.caption || '';
-  document.getElementById('lb-counter').textContent = (_cur + 1) + ' / ' + _imgs.length;
-  // sync thumbnails
-  document.querySelectorAll('.thumb-btn').forEach((b, i) => b.classList.toggle('active', i === _cur));
+  const img=_imgs[_cur], el=document.getElementById('lb-img');
+  el.style.opacity='0'; el.src=img.url; el.onload=()=>{el.style.opacity='1';};
+  document.getElementById('lb-caption').textContent=img.caption||'';
+  document.getElementById('lb-counter').textContent=(_cur+1)+' <%= t("lb_photo_of") %> '+_imgs.length;
+  document.querySelectorAll('.thumb-btn').forEach((b,i)=>b.classList.toggle('active',i===_cur));
 }
-document.addEventListener('keydown', e => {
-  if (document.getElementById('lightbox').style.display === 'none') return;
-  if (e.key === 'ArrowRight') shiftLightbox(1);
-  if (e.key === 'ArrowLeft') shiftLightbox(-1);
-  if (e.key === 'Escape') closeLightbox();
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('lightbox').style.display==='none') return;
+  const isRtl = document.documentElement.dir === 'rtl';
+  if(e.key==='ArrowRight') shiftLightbox(isRtl ? -1 : 1);
+  if(e.key==='ArrowLeft') shiftLightbox(isRtl ? 1 : -1);
+  if(e.key==='Escape') closeLightbox();
 });
 </script>
 

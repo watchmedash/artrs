@@ -185,9 +185,12 @@ a { color: inherit; text-decoration: none; }
 /* RESPONSIVE */
 @media (max-width: 900px) {
   .nav-links { display: none; }
+  .nav-right-mobile { display: flex; }
   .hamburger { display: flex; }
   .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: rgba(255,255,255,0.98); padding: 1.5rem 2rem; gap: 1rem; z-index: 999; border-bottom: 1px solid var(--warm-gray); box-shadow: var(--shadow); }
   .nav-links.open a { color: var(--text-dark); }
+  .lang-switch { display: none; }
+  .lang-switch-mobile { display: inline-flex; align-items: center; gap: 5px; background: var(--teal-light); color: var(--teal-dark); padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; border: 1.5px solid rgba(0,151,178,0.2); white-space: nowrap; }
   .hero-content { padding: 0 2rem; }
   .hero-stats { position: static; display: flex; gap: 2rem; padding: 2rem; justify-content: center; }
   .hero { flex-direction: column; padding-top: 80px; }
@@ -235,4 +238,245 @@ a { color: inherit; text-decoration: none; }
   .lb-prev { left:0.25rem; }
   .lb-next { right:0.25rem; }
   .lb-inner img { max-width:96vw; max-height:72vh; }
+}
+
+/* =====================
+   ARABIC / RTL SUPPORT
+   ===================== */
+
+/* Arabic font */
+.font-arabic {
+  font-family: 'Cairo', 'DM Sans', sans-serif;
+}
+[dir="rtl"] .hero-content h1,
+[dir="rtl"] .section-header h2,
+[dir="rtl"] .detail-body h1,
+[dir="rtl"] .related-section h2,
+[dir="rtl"] .cta-banner h2,
+[dir="rtl"] .contact-info h2,
+[dir="rtl"] .price-card .sidebar-price {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+[dir="rtl"] .property-price {
+  font-family: 'Cairo', sans-serif;
+}
+
+/* RTL layout flips */
+[dir="rtl"] .navbar { flex-direction: row-reverse; }
+[dir="rtl"] .nav-links { flex-direction: row-reverse; }
+[dir="rtl"] .hero-content { text-align: right; }
+[dir="rtl"] .hero-stats { left: 4rem; right: auto; }
+[dir="rtl"] .search-bar { flex-direction: row-reverse; }
+[dir="rtl"] .section-header { text-align: right; }
+[dir="rtl"] .property-info { text-align: right; }
+[dir="rtl"] .property-meta { flex-direction: row-reverse; }
+[dir="rtl"] .badge { left: auto; right: 12px; }
+[dir="rtl"] .detail-img .badge { left: auto; right: 16px; }
+[dir="rtl"] .img-zoom-hint { left: 12px; right: auto; }
+[dir="rtl"] .card-photo-count { right: auto; left: 12px; }
+[dir="rtl"] .thumb-caption { text-align: center; }
+[dir="rtl"] .amenities-list { flex-direction: row-reverse; }
+[dir="rtl"] .detail-meta { direction: rtl; }
+[dir="rtl"] .info-item { flex-direction: row; }
+[dir="rtl"] .contact-info { text-align: right; }
+[dir="rtl"] .footer-inner { direction: rtl; }
+[dir="rtl"] .footer-brand { text-align: right; }
+[dir="rtl"] .footer-col { text-align: right; }
+[dir="rtl"] .footer-bottom { text-align: center; }
+[dir="rtl"] .hero-actions { flex-direction: row-reverse; }
+[dir="rtl"] .page-hero { direction: rtl; }
+[dir="rtl"] .page-hero h1::after { margin: 0.75rem 0 0; }
+[dir="rtl"] .filters-bar { flex-direction: row-reverse; }
+[dir="rtl"] .back-link { display: inline-block; }
+[dir="rtl"] .features-grid .feature-card { text-align: center; }
+[dir="rtl"] .nav-links.open { text-align: right; }
+[dir="rtl"] .price-card { text-align: right; }
+[dir="rtl"] .contact-card { text-align: right; }
+[dir="rtl"] .contact-card input,
+[dir="rtl"] .contact-card textarea { text-align: right; direction: rtl; }
+[dir="rtl"] .detail-layout { direction: rtl; }
+[dir="rtl"] .gallery-strip { direction: ltr; } /* thumbnails always LTR */
+
+/* LANGUAGE SWITCHER */
+.lang-switch {
+  display: flex !important;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1.5px solid rgba(0,151,178,0.4);
+  border-radius: 20px;
+  padding: 5px 14px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--teal) !important;
+  letter-spacing: 0.03em !important;
+  text-transform: none !important;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.lang-switch:hover {
+  background: var(--teal) !important;
+  color: white !important;
+  border-color: var(--teal) !important;
+}
+.lang-globe { font-size: 13px; }
+
+/* Mobile lang switch (outside hamburger) */
+.nav-right-mobile {
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+.lang-switch-mobile {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--teal);
+  border: 1.5px solid rgba(0,151,178,0.4);
+  border-radius: 20px;
+  padding: 5px 12px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.lang-switch-mobile:hover { background: var(--teal); color: white; }
+
+/* Photo count badge on cards */
+.card-photo-count {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(0,0,0,0.55);
+  color: white;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .nav-right-mobile { display: flex; }
+  .nav-links li:last-child { display: none; } /* hide lang switch from dropdown — shown in mobile bar */
+  [dir="rtl"] .hero-stats { left: auto; right: auto; }
+}
+
+/* CARD PHOTO COUNT BADGE */
+.card-photo-count { position:absolute; bottom:10px; right:10px; background:rgba(0,0,0,0.55); color:white; font-size:11px; padding:3px 9px; border-radius:12px; }
+
+/* LANGUAGE SWITCHER */
+.lang-switch { display:inline-flex; align-items:center; gap:6px; background:var(--teal-light); color:var(--teal-dark) !important; padding:6px 14px; border-radius:20px; font-size:12px !important; font-weight:500 !important; letter-spacing:0.05em; text-transform:none !important; transition:background 0.2s, color 0.2s; border:1.5px solid rgba(0,151,178,0.2); white-space:nowrap; }
+.lang-switch:hover { background:var(--teal) !important; color:white !important; }
+.lang-globe { font-size:14px; }
+.lang-switch-mobile { display:none; }
+.nav-right-mobile { display:none; align-items:center; gap:12px; }
+
+/* Arabic body font class */
+.font-arabic { font-family:'Cairo', 'Tajawal', sans-serif; }
+.font-arabic .hero-content h1,
+.font-arabic .section-header h2,
+.font-arabic .detail-body h1,
+.font-arabic .related-section h2,
+.font-arabic .contact-info h2,
+.font-arabic .cta-banner h2,
+.font-arabic .page-hero h1,
+.font-arabic .price-card .sidebar-price,
+.font-arabic .property-price,
+.font-arabic .footer-brand p { font-family:'Cairo', sans-serif; font-style:normal; }
+
+/* ============================================
+   RTL OVERRIDES — Arabic direction
+   ============================================ */
+[dir="rtl"] .navbar { padding: 0 3rem; }
+[dir="rtl"] .nav-links { flex-direction: row-reverse; }
+[dir="rtl"] .nav-logo { flex-direction: row-reverse; }
+[dir="rtl"] .hamburger { order: -1; }
+[dir="rtl"] .nav-links.open { text-align: right; }
+
+/* Hero */
+[dir="rtl"] .hero-content { text-align: right; padding: 0 4rem 0 2rem; }
+[dir="rtl"] .hero-actions { justify-content: flex-start; }
+[dir="rtl"] .hero-stats { left: 4rem; right: auto; }
+
+/* Page hero underline */
+[dir="rtl"] .page-hero h1::after { margin: 0.75rem auto 0; }
+
+/* Search bar */
+[dir="rtl"] .search-bar { direction: rtl; }
+
+/* Property cards */
+[dir="rtl"] .property-info { text-align: right; }
+[dir="rtl"] .property-meta { justify-content: flex-end; }
+[dir="rtl"] .badge { left: auto; right: 12px; }
+[dir="rtl"] .card-photo-count { right: auto; left: 10px; }
+[dir="rtl"] .img-zoom-hint { right: auto; left: 12px; }
+
+/* Section header */
+[dir="rtl"] .section-header { text-align: right; }
+[dir="rtl"] .section-header .eyebrow { text-align: right; }
+[dir="rtl"] .eyebrow { text-align: right; }
+
+/* Feature cards */
+[dir="rtl"] .feature-card { text-align: right; }
+
+/* Detail page */
+[dir="rtl"] .back-link { direction: rtl; }
+[dir="rtl"] .detail-body { text-align: right; }
+[dir="rtl"] .detail-meta .meta-item { text-align: right; }
+[dir="rtl"] .detail-img .badge { left: auto; right: 16px; }
+[dir="rtl"] .amenities-list { justify-content: flex-end; }
+[dir="rtl"] .detail-sidebar { text-align: right; }
+[dir="rtl"] .gallery-strip { direction: rtl; }
+[dir="rtl"] .thumb-caption { text-align: right; }
+[dir="rtl"] .gallery-count { text-align: right; }
+
+/* Lightbox */
+[dir="rtl"] .lb-footer { flex-direction: row-reverse; }
+[dir="rtl"] .lb-prev { left: auto; right: 1rem; }
+[dir="rtl"] .lb-next { right: auto; left: 1rem; }
+
+/* Contact */
+[dir="rtl"] .contact-info { text-align: right; }
+[dir="rtl"] .info-item { flex-direction: row-reverse; text-align: right; }
+[dir="rtl"] .contact-form-wrap { text-align: right; }
+[dir="rtl"] .form-group label { text-align: right; }
+[dir="rtl"] .form-group input,
+[dir="rtl"] .form-group textarea,
+[dir="rtl"] .search-bar input,
+[dir="rtl"] .search-bar select,
+[dir="rtl"] .filters-bar input,
+[dir="rtl"] .filters-bar select,
+[dir="rtl"] .contact-card input,
+[dir="rtl"] .contact-card textarea { text-align: right; direction: rtl; }
+[dir="rtl"] .contact-form .form-row { direction: rtl; }
+
+/* Filters */
+[dir="rtl"] .filters-bar { direction: rtl; }
+[dir="rtl"] .results-count { text-align: right; }
+[dir="rtl"] .empty-state { text-align: center; }
+
+/* Price card */
+[dir="rtl"] .price-card { text-align: right; }
+[dir="rtl"] .sidebar-ref { text-align: right; }
+[dir="rtl"] .contact-card h3 { text-align: right; }
+
+/* CTA */
+[dir="rtl"] .cta-banner { text-align: right; }
+[dir="rtl"] .cta-banner h2, [dir="rtl"] .cta-banner p { text-align: center; }
+
+/* Footer */
+[dir="rtl"] .footer-inner { direction: rtl; }
+[dir="rtl"] .footer-brand { text-align: right; }
+[dir="rtl"] .footer-col { text-align: right; }
+[dir="rtl"] .footer-bottom { direction: rtl; }
+
+/* Related section */
+[dir="rtl"] .related-section h2 { text-align: right; }
+
+/* Mobile nav RTL */
+@media (max-width:900px) {
+  .nav-right-mobile { display: flex; }
+  .lang-switch { display: none; }
+  [dir="rtl"] .hero-content { padding: 0 2rem; text-align: right; }
+  [dir="rtl"] .hero-stats { left: auto; right: auto; }
+  [dir="rtl"] .nav-links.open { text-align: right; }
 }

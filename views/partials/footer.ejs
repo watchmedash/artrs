@@ -2,36 +2,36 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <img src="/images/logo.png" alt="ART Real Estate">
-      <p>Premium real estate services<br>in Sharjah, UAE.</p>
+      <p><%= t('footer_tagline').replace('\n','<br>') %></p>
     </div>
     <div class="footer-col">
-      <h4>Quick Links</h4>
+      <h4><%= t('footer_quick_links') %></h4>
       <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/properties">All Properties</a></li>
-        <li><a href="/properties?status=For Sale">Buy</a></li>
-        <li><a href="/properties?status=For Rent">Rent</a></li>
-        <li><a href="/contact">Contact</a></li>
+        <li><a href="/"><%= t('nav_home') %></a></li>
+        <li><a href="/properties"><%= t('nav_properties') %></a></li>
+        <li><a href="/properties?status=For Sale"><%= t('nav_buy') %></a></li>
+        <li><a href="/properties?status=For Rent"><%= t('nav_rent') %></a></li>
+        <li><a href="/contact"><%= t('nav_contact') %></a></li>
       </ul>
     </div>
     <div class="footer-col">
-      <h4>Property Types</h4>
+      <h4><%= t('footer_prop_types') %></h4>
       <ul>
-        <li><a href="/properties?type=Apartment">Apartments</a></li>
-        <li><a href="/properties?type=Villa">Villas</a></li>
-        <li><a href="/properties?type=Townhouse">Townhouses</a></li>
-        <li><a href="/properties?type=Commercial">Commercial</a></li>
+        <li><a href="/properties?type=Apartment"><%= t('footer_apartments') %></a></li>
+        <li><a href="/properties?type=Villa"><%= t('footer_villas') %></a></li>
+        <li><a href="/properties?type=Townhouse"><%= t('footer_townhouses') %></a></li>
+        <li><a href="/properties?type=Commercial"><%= t('footer_commercial') %></a></li>
       </ul>
     </div>
     <div class="footer-col">
-      <h4>Contact</h4>
-      <p>Sharjah, UAE</p>
-      <p><a href="tel:+971XXXXXXXX">+971 56 938 1000</a></p>
+      <h4><%= t('footer_contact') %></h4>
+      <p><%= t('contact_address') %></p>
+      <p><a href="tel:+971XXXXXXXX">+971 XX XXX XXXX</a></p>
       <p><a href="mailto:info@artrealestate.ae">info@artrealestate.ae</a></p>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>&copy; <%= new Date().getFullYear() %> ART Real Estate L.L.C. All rights reserved.</p>
+    <p>&copy; <%= new Date().getFullYear() %> <%= t('footer_copyright') %></p>
   </div>
 </footer>
 
